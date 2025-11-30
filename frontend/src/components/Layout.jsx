@@ -11,7 +11,9 @@ import {
   NodeIndexOutlined,
   SettingOutlined,
   MenuFoldOutlined,
-  MenuUnfoldOutlined
+  MenuUnfoldOutlined,
+  AppstoreOutlined,
+  BuildOutlined
 } from '@ant-design/icons';
 
 const { Sider, Content } = AntLayout;
@@ -50,6 +52,11 @@ const getSelectedMenuKey = (pathname) => {
     return '/tracing';
   }
   
+  // 应用管理相关页面
+  if (pathname.startsWith('/application-build')) {
+    return '/application-build';
+  }
+  
   // 默认情况，直接返回当前路径
   return pathname;
 };
@@ -63,6 +70,18 @@ const Layout = ({ children }) => {
   const selectedKey = getSelectedMenuKey(location.pathname);
 
   const menuItems = [
+    {
+      key: 'application',
+      label: '应用管理',
+      icon: <AppstoreOutlined />,
+      children: [
+        {
+          key: '/application-build',
+          label: '应用构建',
+          icon: <BuildOutlined />
+        }
+      ]
+    },
     {
       key: 'prompt',
       label: 'Prompt工程',
@@ -139,7 +158,7 @@ const Layout = ({ children }) => {
         <Menu
           mode="inline"
           selectedKeys={[selectedKey]}
-          defaultOpenKeys={collapsed ? [] : ['prompt', 'evaluation', 'observability']}
+          defaultOpenKeys={collapsed ? [] : ['prompt', 'evaluation', 'observability', 'application']}
           items={menuItems}
           onClick={handleMenuClick}
           className="border-r-0 mt-6"
